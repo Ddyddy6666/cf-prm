@@ -1,0 +1,35 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+dist/
+build/
+.eggs/
+
+# Models & Data (too large for git)
+models/
+data/raw/
+checkpoints/
+*.pt
+*.bin
+*.safetensors
+
+# Results (keep structure, ignore large outputs)
+results/*/generations/
+
+# Environment
+.env
+.venv/
+venv/
+
+# IDE
+.vscode/
+.idea/
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Logs
+wandb/
+*.log
