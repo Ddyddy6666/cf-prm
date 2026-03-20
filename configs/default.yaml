@@ -1,0 +1,63 @@
+# CF-PRM Default Configuration
+
+# Model
+model:
+  base: "GenPRM/GenPRM-1.5B"  # HuggingFace model ID
+  tensor_parallel_size: 1
+
+# Counterfactual Generation
+cf_generator:
+  mode: "rule"          # 'rule' (fast) or 'llm' (quality)
+  k: 3                  # counterfactuals per step
+  temperature: 0.8
+
+# Counterfactual Simulation
+cf_simulator:
+  n_samples: 3          # simulations per CF
+  temperature: 0.6
+  max_tokens: 1024
+
+# Causal Scoring
+causal_scorer:
+  aggregation: "mean"   # 'mean' or 'min' over CFs
+  normalization: "global"
+  error_threshold: -0.1 # steps with effect < threshold flagged as errors
+
+# Training
+train:
+  batch_size: 2
+  grad_accum: 16        # effective batch = 32
+  lr: 2.0e-6
+  epochs: 3
+  warmup_ratio: 0.05
+  max_length: 4096
+  seed: 42
+
+# LoRA
+lora:
+  enabled: true
+  r: 64
+  alpha: 128
+  dropout: 0.05
+  target_modules:
+    - q_proj
+    - k_proj
+    - v_proj
+    - o_proj
+    - gate_proj
+    - up_proj
+    - down_proj
+
+# Evaluation
+eval:
+  benchmarks:
+    - processbench
+    - prmbench
+  max_samples: null     # null = all samples
+  output_dir: "results/eval"
+
+# Server
+server:
+  host: "myserver"
+  remote_dir: "/home/user/duduanyang"
+  conda_env: "aris"
